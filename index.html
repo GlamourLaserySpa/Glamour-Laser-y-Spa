@@ -1,0 +1,903 @@
+﻿<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glamour Laser & Spa - Belleza, Bienestar y Confianza</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (Serif de Lujo) & Montserrat (Limpio y Elegante) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Color Configuration and Styles -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        spaGreen: {
+                            light: '#1B5E49',
+                            DEFAULT: '#0F3D2E', // Elegant Emerald Green from Logo
+                            dark: '#08241B',
+                        },
+                        spaGold: {
+                            light: '#E2C384',
+                            DEFAULT: '#C5A059', // Rich Gold Accent from Logo
+                            dark: '#A6823B',
+                        },
+                        spaCream: {
+                            light: '#FDFCF7',
+                            DEFAULT: '#FAF8F4', // Luxurious Cream background
+                            dark: '#F3EDE0',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth Custom Glow Effects */
+        .gold-glow {
+            box-shadow: 0 4px 20px -2px rgba(197, 160, 89, 0.2);
+        }
+        .gold-border-glow:focus {
+            outline: none;
+            border-color: #C5A059;
+            box-shadow: 0 0 10px rgba(197, 160, 89, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-spaCream text-spaGreen-dark font-sans leading-relaxed flex flex-col min-h-screen selection:bg-spaGold selection:text-white">
+
+<header class="sticky top-0 z-50 bg-spaCream/95 backdrop-blur-md border-b border-spaGold/20 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20 sm:h-24">
+            
+            <!-- Logo Section -->
+            <a href="#" class="flex items-center space-x-3 group">
+                <!-- Circular Image Logo utilizing image_ca4978.jpg -->
+                <div class="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-spaGold p-0.5 bg-white shadow-md transition-transform duration-500 group-hover:scale-105">
+                    <img src="image_ca4978.jpg" alt="Glamour Laser & Spa" class="w-full h-full object-cover rounded-full" onerror="this.src='https://placehold.co/100x100/0F3D2E/FAF8F4?text=Glamour'">
+                </div>
+                <div>
+                    <span class="block font-serif text-lg sm:text-2xl font-bold tracking-wider text-spaGreen group-hover:text-spaGold transition-colors duration-300">GLAMOUR</span>
+                    <span class="block text-xs sm:text-sm uppercase tracking-[0.2em] text-spaGold font-medium">Laser & Spa</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Menu -->
+            <nav class="hidden md:flex space-x-8 items-center font-medium text-sm tracking-wide">
+                <a href="#inicio" class="text-spaGreen hover:text-spaGold transition-colors duration-200">Inicio</a>
+                <a href="#servicios" class="text-spaGreen hover:text-spaGold transition-colors duration-200">Servicios</a>
+                <a href="#diagnostico" class="text-spaGreen hover:text-spaGold transition-colors duration-200">Tu Cuidado Ideal</a>
+                <a href="#contacto" class="text-spaGreen hover:text-spaGold transition-colors duration-200">Contacto</a>
+                <a href="#agendar" class="bg-spaGreen text-spaCream hover:bg-spaGold hover:text-spaGreen-dark transition-all duration-300 px-5 py-2.5 rounded-full shadow-md hover:shadow-lg font-semibold text-xs tracking-wider uppercase border border-spaGold/20">
+                    <i class="fa-solid fa-calendar-check mr-2"></i>Agendar Cita
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Toggle Button -->
+            <div class="md:hidden flex items-center">
+                <button id="mobile-menu-btn" class="text-spaGreen focus:outline-none p-2 rounded-lg hover:bg-spaGold/10 transition-colors" aria-label="Abrir menú">
+                    <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-spaCream-light border-b border-spaGold/20 absolute w-full left-0 transition-all duration-300 overflow-hidden shadow-xl">
+        <div class="px-4 pt-3 pb-6 space-y-3 font-medium text-base">
+            <a href="#inicio" class="block py-2.5 px-3 rounded-lg text-spaGreen hover:bg-spaGold/10 hover:text-spaGold transition-colors">Inicio</a>
+            <a href="#servicios" class="block py-2.5 px-3 rounded-lg text-spaGreen hover:bg-spaGold/10 hover:text-spaGold transition-colors">Servicios</a>
+            <a href="#diagnostico" class="block py-2.5 px-3 rounded-lg text-spaGreen hover:bg-spaGold/10 hover:text-spaGold transition-colors">Test de Cuidado</a>
+            <a href="#contacto" class="block py-2.5 px-3 rounded-lg text-spaGreen hover:bg-spaGold/10 hover:text-spaGold transition-colors">Ubicación y Contacto</a>
+            <div class="pt-4 px-3">
+                <a href="#agendar" class="block w-full text-center bg-spaGreen text-spaCream hover:bg-spaGold hover:text-spaGreen-dark transition-all duration-300 py-3 rounded-full font-bold text-sm tracking-wider uppercase shadow-lg">
+                    <i class="fa-solid fa-calendar-check mr-2"></i>Agendar Cita
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="flex-grow">
+
+    <section id="inicio" class="relative min-h-[85vh] flex items-center justify-center bg-gradient-to-b from-spaCream-light via-spaCream to-spaCream-dark/30 py-16 overflow-hidden">
+        <!-- Luxury Abstract Background Accents -->
+        <div class="absolute inset-0 z-0 opacity-10">
+            <div class="absolute top-10 left-10 w-96 h-96 rounded-full bg-spaGold filter blur-3xl"></div>
+            <div class="absolute bottom-10 right-10 w-96 h-96 rounded-full bg-spaGreen filter blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Content (Left) -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6 sm:space-y-8">
+                    <div class="inline-flex items-center space-x-2 bg-spaGold/15 border border-spaGold/30 px-4 py-1.5 rounded-full text-spaGold-dark font-semibold text-xs tracking-widest uppercase">
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span>Belleza · Bienestar · Confianza</span>
+                    </div>
+                    
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-spaGreen font-bold leading-tight">
+                        El lugar donde <br class="hidden sm:inline">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-spaGold-dark to-spaGold font-serif italic font-normal">tu bienestar</span> <br>
+                        es nuestra pasión
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-spaGreen-dark/80 max-w-xl mx-auto lg:mx-0">
+                        Te mereces sentirte bien, te mereces Glamour. Descubre lo último en tecnología de depilación, tratamientos faciales láser, masajes relajantes y terapias reductivas personalizadas.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#agendar" class="w-full sm:w-auto px-8 py-4 bg-spaGreen text-spaCream hover:bg-spaGold hover:text-spaGreen-dark transition-all duration-300 rounded-full font-bold text-sm tracking-wider uppercase shadow-lg transform hover:-translate-y-0.5 flex items-center justify-center space-x-2">
+                            <span>Agendar Tratamiento</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                        <a href="#servicios" class="w-full sm:w-auto px-8 py-4 bg-transparent text-spaGreen hover:bg-spaGold/10 transition-all duration-300 rounded-full font-semibold text-sm tracking-wider uppercase border-2 border-spaGreen flex items-center justify-center space-x-2">
+                            <span>Explorar Catálogo</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Pillars -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-spaGold/20">
+                        <div class="text-center lg:text-left">
+                            <span class="block text-xl font-bold text-spaGold">✓</span>
+                            <span class="text-xs text-spaGreen-dark/70 font-medium">Tecnología de Vanguardia</span>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <span class="block text-xl font-bold text-spaGold">✓</span>
+                            <span class="text-xs text-spaGreen-dark/70 font-medium">Profesionales Certificados</span>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <span class="block text-xl font-bold text-spaGold">✓</span>
+                            <span class="text-xs text-spaGreen-dark/70 font-medium">Ambiente Relajante</span>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <span class="block text-xl font-bold text-spaGold">✓</span>
+                            <span class="text-xs text-spaGreen-dark/70 font-medium">Resultados Increíbles</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Flyer & Logo Showcase (Right) -->
+                <div class="lg:col-span-5 flex justify-center items-center">
+                    <div class="relative w-full max-w-sm sm:max-w-md">
+                        <!-- Background glow and frame -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-spaGold/30 to-spaGreen/20 rounded-3xl transform rotate-3 scale-105 filter blur-sm"></div>
+                        
+                        <!-- Main Card -->
+                        <div class="relative bg-white p-4 sm:p-6 rounded-2xl shadow-2xl border border-spaGold/20 transform hover:scale-[1.02] transition-transform duration-500">
+                            <!-- Logo Stamp overlay -->
+                            <div class="absolute -top-6 -right-6 w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-full p-1 shadow-lg border border-spaGold flex items-center justify-center z-10 animate-bounce" style="animation-duration: 4s;">
+                                <img src="image_ca4978.jpg" alt="Glamour Logo" class="rounded-full w-full h-full object-cover">
+                            </div>
+
+                            <!-- Styled Flyer Preview Section -->
+                            <div class="rounded-xl overflow-hidden shadow-inner border border-spaGold/10 bg-spaCream-light flex flex-col items-center justify-center relative min-h-[300px] sm:min-h-[380px]">
+                                <!-- Use image_ca4c23.jpg as main flyer banner view -->
+                                <img src="image_ca4c23.jpg" alt="Glamour Laser & Spa Folleto" class="w-full h-full object-cover cursor-zoom-in hover:scale-105 transition-transform duration-700" onclick="openFlyerModal()">
+                                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-spaGreen/90 to-transparent p-4 text-center">
+                                    <p class="text-spaCream font-serif italic text-sm">"Siéntete bien, siéntete tú, siéntete increíble."</p>
+                                    <span class="text-spaGold text-xs font-semibold uppercase tracking-wider block mt-1"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Click para ampliar folleto</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-spaGold font-semibold text-sm uppercase tracking-widest block">Nuestras Especialidades</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-spaGreen font-bold">Descubre todo lo que tenemos para ti</h2>
+                <div class="w-24 h-1 bg-spaGold mx-auto rounded-full"></div>
+                <p class="text-spaGreen-dark/70 text-base sm:text-lg">
+                    Cuidamos de ti con tecnología de punta y el ambiente más acogedor en Villa de Álvarez. Explora nuestra gama de servicios y selecciona el ideal para tu cita de hoy.
+                </p>
+            </div>
+
+            <!-- Dynamic Services Grid with Interactive Modal Overviews -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- 1. Masajes -->
+                <div class="bg-spaCream rounded-2xl border border-spaGold/10 overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col group transform hover:-translate-y-2">
+                    <div class="h-48 overflow-hidden relative">
+                        <!-- Beautiful representative placeholder -->
+                        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80" alt="Masajes Relajantes" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-spaGreen-dark/60 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-spaCream font-serif font-bold text-xl flex items-center">
+                            <i class="fa-solid fa-spa text-spaGold mr-2"></i> Masajes
+                        </div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+                        <p class="text-spaGreen-dark/80 text-sm">
+                            **Relajantes y terapéuticos.** Libera la tensión acumulada, reduce los niveles de cortisol, combate el estrés y renueva completamente tu energía vital.
+                        </p>
+                        <div class="flex items-center justify-between pt-4 border-t border-spaGold/20">
+                            <span class="text-xs text-spaGold-dark font-semibold uppercase tracking-wider">Duración: 50 / 80 min</span>
+                            <button onclick="prefillAppt('Masajes')" class="text-xs bg-spaGreen hover:bg-spaGold text-white hover:text-spaGreen-dark px-4 py-2 rounded-full font-bold uppercase transition-all duration-300">
+                                Seleccionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Tratamientos Reductivos -->
+                <div class="bg-spaCream rounded-2xl border border-spaGold/10 overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col group transform hover:-translate-y-2">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=600&q=80" alt="Tratamientos Reductivos" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-spaGreen-dark/60 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-spaCream font-serif font-bold text-xl flex items-center">
+                            <i class="fa-solid fa-person-dress text-spaGold mr-2"></i> Reductivos
+                        </div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+                        <p class="text-spaGreen-dark/80 text-sm">
+                            **Moldea, reafirma y mejora.** Tratamientos avanzados no invasivos que ayudan a eliminar grasa localizada, reducir medidas y recuperar la firmeza de tu figura.
+                        </p>
+                        <div class="flex items-center justify-between pt-4 border-t border-spaGold/20">
+                            <span class="text-xs text-spaGold-dark font-semibold uppercase tracking-wider">Personalizado</span>
+                            <button onclick="prefillAppt('Tratamientos Reductivos')" class="text-xs bg-spaGreen hover:bg-spaGold text-white hover:text-spaGreen-dark px-4 py-2 rounded-full font-bold uppercase transition-all duration-300">
+                                Seleccionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Depilación Láser -->
+                <div class="bg-spaCream rounded-2xl border border-spaGold/10 overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col group transform hover:-translate-y-2">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=600&q=80" alt="Depilación Láser" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-spaGreen-dark/60 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-spaCream font-serif font-bold text-xl flex items-center">
+                            <i class="fa-solid fa-wand-sparkles text-spaGold mr-2"></i> Depilación Láser
+                        </div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+                        <p class="text-spaGreen-dark/80 text-sm">
+                            **Piel suave y sin vello.** Tecnología de vanguardia para la remoción progresiva y definitiva del vello corporal con resultados óptimos, duraderos y sin dolor.
+                        </p>
+                        <div class="flex items-center justify-between pt-4 border-t border-spaGold/20">
+                            <span class="text-xs text-spaGold-dark font-semibold uppercase tracking-wider">Zonas Múltiples</span>
+                            <button onclick="prefillAppt('Depilación Láser')" class="text-xs bg-spaGreen hover:bg-spaGold text-white hover:text-spaGreen-dark px-4 py-2 rounded-full font-bold uppercase transition-all duration-300">
+                                Seleccionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Faciales con Láser -->
+                <div class="bg-spaCream rounded-2xl border border-spaGold/10 overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col group transform hover:-translate-y-2">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=600&q=80" alt="Faciales con Láser" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-spaGreen-dark/60 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-spaCream font-serif font-bold text-xl flex items-center">
+                            <i class="fa-solid fa-face-smile-beam text-spaGold mr-2"></i> Faciales Láser
+                        </div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+                        <p class="text-spaGreen-dark/80 text-sm">
+                            **Rejuvenece y luce radiante.** Mejora visiblemente la textura cutánea, estimula la síntesis de colágeno y elastina, reduce imperfecciones y unifica el tono facial.
+                        </p>
+                        <div class="flex items-center justify-between pt-4 border-t border-spaGold/20">
+                            <span class="text-xs text-spaGold-dark font-semibold uppercase tracking-wider">Sesiones Individuales</span>
+                            <button onclick="prefillAppt('Faciales con Láser')" class="text-xs bg-spaGreen hover:bg-spaGold text-white hover:text-spaGreen-dark px-4 py-2 rounded-full font-bold uppercase transition-all duration-300">
+                                Seleccionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Paquetes y Promociones -->
+                <div class="bg-spaCream rounded-2xl border border-spaGold/10 overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col group transform hover:-translate-y-2">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80" alt="Paquetes y Promociones" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-spaGreen-dark/60 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-spaCream font-serif font-bold text-xl flex items-center">
+                            <i class="fa-solid fa-gift text-spaGold mr-2"></i> Paquetes
+                        </div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+                        <p class="text-spaGreen-dark/80 text-sm">
+                            **El regalo perfecto para consentir.** Excelentes paquetes de cuidado integral con descuentos especiales ideales para fechas memorables o para tu sesión de renovación mensual.
+                        </p>
+                        <div class="flex items-center justify-between pt-4 border-t border-spaGold/20">
+                            <span class="text-xs text-spaGold-dark font-semibold uppercase tracking-wider">Promociones Activas</span>
+                            <button onclick="prefillAppt('Paquetes y Promociones')" class="text-xs bg-spaGreen hover:bg-spaGold text-white hover:text-spaGreen-dark px-4 py-2 rounded-full font-bold uppercase transition-all duration-300">
+                                Seleccionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Experiencia Glamour Personalizada -->
+                <div class="bg-gradient-to-br from-spaGreen to-spaGreen-dark rounded-2xl border-2 border-spaGold/50 overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col justify-between p-6 text-spaCream transform hover:-translate-y-2 relative">
+                    <div class="absolute -right-12 -bottom-12 w-36 h-36 bg-spaGold/10 rounded-full"></div>
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-full bg-spaGold/20 flex items-center justify-center border border-spaGold/30 text-spaGold text-xl">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold">Experiencia Glamour</h3>
+                        <p class="text-spaCream/80 text-sm">
+                            Cada detalle de tu visita está diseñado para brindar la máxima relajación. Disfruta de un diagnóstico personalizado y un trato exclusivo de manos de nuestras terapeutas certificadas.
+                        </p>
+                    </div>
+                    <div class="pt-6">
+                        <a href="#agendar" class="inline-block text-center w-full bg-spaGold hover:bg-spaGold-light text-spaGreen-dark py-3 rounded-xl font-bold text-xs tracking-wider uppercase transition-all duration-300 shadow-md">
+                            Reservar Experiencia
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section id="diagnostico" class="py-20 bg-spaCream-dark/20 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl p-8 sm:p-12 border border-spaGold/20 shadow-xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-spaGold/5 rounded-bl-full"></div>
+                
+                <div id="quiz-container">
+                    <div class="text-center space-y-4 mb-8">
+                        <span class="text-spaGold font-semibold text-xs uppercase tracking-widest block">¿No estás segura de qué necesitas?</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-spaGreen">Descubre tu Tratamiento Ideal</h3>
+                        <p class="text-spaGreen-dark/70 text-sm max-w-xl mx-auto">Responde estas simples preguntas y nuestro recomendador te guiará al tratamiento de bienestar idóneo para ti.</p>
+                    </div>
+
+                    <!-- Test Step 1 -->
+                    <div id="quiz-step-1" class="space-y-6">
+                        <p class="font-medium text-center text-spaGreen text-lg">1. ¿Cuál es tu principal objetivo estético o de salud hoy?</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <button onclick="nextQuizStep(2, 'bienestar')" class="p-4 rounded-xl border border-spaGold/30 text-left hover:bg-spaGold/10 hover:border-spaGold transition-all font-medium flex items-center space-x-3 text-spaGreen-dark">
+                                <span class="w-8 h-8 rounded-full bg-spaGold/20 text-spaGold flex items-center justify-center text-xs font-bold">A</span>
+                                <span>Relajarme y liberar estrés del día a día</span>
+                            </button>
+                            <button onclick="nextQuizStep(2, 'depilacion')" class="p-4 rounded-xl border border-spaGold/30 text-left hover:bg-spaGold/10 hover:border-spaGold transition-all font-medium flex items-center space-x-3 text-spaGreen-dark">
+                                <span class="w-8 h-8 rounded-full bg-spaGold/20 text-spaGold flex items-center justify-center text-xs font-bold">B</span>
+                                <span>Eliminar vello corporal de forma definitiva</span>
+                            </button>
+                            <button onclick="nextQuizStep(2, 'reduccion')" class="p-4 rounded-xl border border-spaGold/30 text-left hover:bg-spaGold/10 hover:border-spaGold transition-all font-medium flex items-center space-x-3 text-spaGreen-dark">
+                                <span class="w-8 h-8 rounded-full bg-spaGold/20 text-spaGold flex items-center justify-center text-xs font-bold">C</span>
+                                <span>Moldear mi silueta y reducir medidas</span>
+                            </button>
+                            <button onclick="nextQuizStep(2, 'facial')" class="p-4 rounded-xl border border-spaGold/30 text-left hover:bg-spaGold/10 hover:border-spaGold transition-all font-medium flex items-center space-x-3 text-spaGreen-dark">
+                                <span class="w-8 h-8 rounded-full bg-spaGold/20 text-spaGold flex items-center justify-center text-xs font-bold">D</span>
+                                <span>Mejorar la textura cutánea y rejuvenecer</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Test Step 2 -->
+                    <div id="quiz-step-2" class="space-y-6 hidden">
+                        <p class="font-medium text-center text-spaGreen text-lg">2. ¿Cuánto tiempo tienes disponible para consentirte?</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <button onclick="calculateQuizResult('rapido')" class="p-4 rounded-xl border border-spaGold/30 text-center hover:bg-spaGold/10 hover:border-spaGold transition-all font-medium text-spaGreen-dark">
+                                <span class="block text-2xl mb-2">⏱</span>
+                                <span>Menos de 1 hora</span>
+                            </button>
+                            <button onclick="calculateQuizResult('medio')" class="p-4 rounded-xl border border-spaGold/30 text-center hover:bg-spaGold/10 hover:border-spaGold transition-all font-medium text-spaGreen-dark">
+                                <span class="block text-2xl mb-2">⏳</span>
+                                <span>De 1 a 2 horas</span>
+                            </button>
+                            <button onclick="calculateQuizResult('completo')" class="p-4 rounded-xl border border-spaGold/30 text-center hover:bg-spaGold/10 hover:border-spaGold transition-all font-medium text-spaGreen-dark">
+                                <span class="block text-2xl mb-2">👑</span>
+                                <span>Quiero un día de spa completo</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Test Results Section -->
+                    <div id="quiz-result" class="space-y-6 hidden text-center">
+                        <div class="w-16 h-16 bg-spaGold/20 text-spaGold rounded-full flex items-center justify-center text-2xl mx-auto">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <h4 class="font-serif text-2xl font-bold text-spaGreen" id="result-title">Cargando tu recomendación...</h4>
+                        <p class="text-spaGreen-dark/80 text-sm max-w-lg mx-auto" id="result-text">Estamos analizando tu perfil...</p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+                            <button onclick="restartQuiz()" class="text-xs text-spaGreen hover:text-spaGold font-semibold uppercase tracking-wider">
+                                <i class="fa-solid fa-rotate-left mr-1"></i> Reiniciar Test
+                            </button>
+                            <button id="quiz-cta" class="bg-spaGreen hover:bg-spaGold text-white hover:text-spaGreen-dark px-6 py-3 rounded-full font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-md">
+                                Agendar este servicio recomendado
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="agendar" class="py-20 bg-spaCream-dark/30 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-spaGreen text-spaCream rounded-3xl p-8 sm:p-12 shadow-2xl border border-spaGold/30 relative overflow-hidden">
+                <div class="absolute -right-16 -top-16 w-48 h-48 bg-spaGold/10 rounded-full pointer-events-none"></div>
+                <div class="absolute -left-20 -bottom-20 w-48 h-48 bg-spaGold/5 rounded-full pointer-events-none"></div>
+
+                <div class="text-center space-y-4 mb-8">
+                    <span class="text-spaGold font-semibold text-xs uppercase tracking-widest block">¡Agenda Hoy Mismo!</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold">Reserva tu momento Glamour</h2>
+                    <p class="text-spaCream/80 text-sm max-w-xl mx-auto">
+                        Llena los datos a continuación para pre-armar tu cita. Al hacer clic se abrirá un chat directo con nuestro WhatsApp facilitando tu confirmación inmediata.
+                    </p>
+                </div>
+
+                <!-- Appointment Form -->
+                <form id="appt-form" onsubmit="handleApptSubmit(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-semibold text-spaGold uppercase tracking-widest mb-2" for="appt-name">Tu Nombre Completo</label>
+                            <input type="text" id="appt-name" required placeholder="Ej. Ana Lucía Pérez" class="w-full px-4 py-3 bg-spaGreen-dark/40 border border-spaGold/30 rounded-xl text-white placeholder-spaCream/40 outline-none focus:border-spaGold transition-all text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-spaGold uppercase tracking-widest mb-2" for="appt-service">Servicio Deseado</label>
+                            <select id="appt-service" required class="w-full px-4 py-3 bg-spaGreen-dark/40 border border-spaGold/30 rounded-xl text-white outline-none focus:border-spaGold transition-all text-sm">
+                                <option value="Masajes Relajantes">Masajes Relajantes y Terapéuticos</option>
+                                <option value="Tratamientos Reductivos">Tratamientos Reductivos</option>
+                                <option value="Depilación Láser">Depilación Láser</option>
+                                <option value="Faciales con Láser">Faciales con Láser</option>
+                                <option value="Paquetes Especiales">Paquetes Especiales y Promociones</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-semibold text-spaGold uppercase tracking-widest mb-2" for="appt-date">Fecha Deseada</label>
+                            <input type="date" id="appt-date" required class="w-full px-4 py-3 bg-spaGreen-dark/40 border border-spaGold/30 rounded-xl text-white outline-none focus:border-spaGold transition-all text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-spaGold uppercase tracking-widest mb-2" for="appt-time">Hora Estimada</label>
+                            <input type="time" id="appt-time" required class="w-full px-4 py-3 bg-spaGreen-dark/40 border border-spaGold/30 rounded-xl text-white outline-none focus:border-spaGold transition-all text-sm">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-spaGold uppercase tracking-widest mb-2" for="appt-notes">Comentarios o Dudas (Opcional)</label>
+                        <textarea id="appt-notes" rows="3" placeholder="Ej. Me interesa el paquete de masajes para pareja..." class="w-full px-4 py-3 bg-spaGreen-dark/40 border border-spaGold/30 rounded-xl text-white placeholder-spaCream/40 outline-none focus:border-spaGold transition-all text-sm resize-none"></textarea>
+                    </div>
+
+                    <div class="text-center pt-4">
+                        <button type="submit" class="w-full sm:w-auto px-10 py-4 bg-spaGold hover:bg-spaGold-light text-spaGreen-dark font-bold text-sm tracking-widest uppercase rounded-full shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 mx-auto">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Confirmar Disponibilidad por WhatsApp</span>
+                        </button>
+                        <p class="text-[10px] text-spaCream/60 mt-3">Envía el mensaje instantáneo para que nuestro equipo de recepción asigne tu horario.</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Contact Information & Hours (Left) -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div class="space-y-4">
+                        <span class="text-spaGold font-semibold text-xs uppercase tracking-widest block">Ubicación y Contacto</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl text-spaGreen font-bold">Visítanos en Colima</h2>
+                        <p class="text-spaGreen-dark/70 text-sm">
+                            Ven a relajarte en nuestras elegantes instalaciones en Villa de Álvarez. Atendemos de forma personalizada bajo agendamiento de cita previo para garantizar tu comodidad total.
+                        </p>
+                    </div>
+
+                    <!-- Contact details lists -->
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-full bg-spaGold/20 flex items-center justify-center text-spaGold flex-shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-spaGreen text-sm">Dirección</h4>
+                                <p class="text-xs text-spaGreen-dark/80 mt-1">Av. Benito Juárez #296, <br>Villa de Álvarez, Colima.</p>
+                                <a href="https://maps.google.com/?q=Av.+Benito+Juarez+296,+Villa+de+Alvarez,+Colima" target="_blank" rel="noopener" class="text-xs text-spaGold hover:underline mt-1 inline-block font-semibold">
+                                    <i class="fa-solid fa-map-location-dot mr-1"></i> Abrir en Google Maps
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-full bg-spaGold/20 flex items-center justify-center text-spaGold flex-shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-spaGreen text-sm">Teléfono & WhatsApp Principal</h4>
+                                <p class="text-xs text-spaGreen-dark/80 mt-1">312 112 7320</p>
+                                <p class="text-xs text-spaGreen-dark/60">Secundario: 312 308 6959</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-full bg-spaGold/20 flex items-center justify-center text-spaGold flex-shrink-0">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-spaGreen text-sm">Horario de Atención</h4>
+                                <p class="text-xs text-spaGreen-dark/80 mt-1">Lunes a Sábado: 9:00 AM a 8:00 PM</p>
+                                <p class="text-xs text-spaGreen-dark/60">Previa Cita Requerida</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Networks -->
+                    <div class="pt-6 border-t border-spaGold/20">
+                        <h4 class="font-bold text-spaGreen text-xs tracking-wider uppercase mb-3">Síguenos en Redes Sociales</h4>
+                        <div class="flex space-x-3">
+                            <a href="https://www.facebook.com/Glamour%20Laser%20y%20Spa" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-spaGreen hover:bg-spaGold text-white hover:text-spaGreen-dark flex items-center justify-center transition-all shadow" aria-label="Facebook">
+                                <i class="fa-brands fa-facebook-f"></i>
+                            </a>
+                            <a href="https://www.instagram.com/glamour.laseryspa" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-spaGreen hover:bg-spaGold text-white hover:text-spaGreen-dark flex items-center justify-center transition-all shadow" aria-label="Instagram">
+                                <i class="fa-brands fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Styled Location map block (Right) -->
+                <div class="lg:col-span-7 flex flex-col justify-between">
+                    <!-- Interactive styled frame imitating a premium custom map or flyer info details -->
+                    <div class="bg-spaCream rounded-3xl p-6 sm:p-8 border border-spaGold/20 shadow-lg relative overflow-hidden h-full flex flex-col justify-between">
+                        <div class="absolute top-0 left-0 w-24 h-24 bg-spaGold/10 rounded-br-3xl"></div>
+                        
+                        <div class="space-y-4 relative z-10">
+                            <h3 class="font-serif text-2xl font-bold text-spaGreen">Nuestros Valores</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                                <div class="p-3 bg-white rounded-xl border border-spaGold/10">
+                                    <h4 class="font-bold text-spaGold text-xs uppercase tracking-wider">Tecnología</h4>
+                                    <p class="text-[11px] text-spaGreen-dark/85 mt-1">Equipos láser de última tecnología eficaces y completamente seguros.</p>
+                                </div>
+                                <div class="p-3 bg-white rounded-xl border border-spaGold/10">
+                                    <h4 class="font-bold text-spaGold text-xs uppercase tracking-wider">Profesionalismo</h4>
+                                    <p class="text-[11px] text-spaGreen-dark/85 mt-1">Personal altamente calificado y en constante capacitación estética.</p>
+                                </div>
+                                <div class="p-3 bg-white rounded-xl border border-spaGold/10">
+                                    <h4 class="font-bold text-spaGold text-xs uppercase tracking-wider">Ambiente</h4>
+                                    <p class="text-[11px] text-spaGreen-dark/85 mt-1">Espacios armonizados para propiciar una desconexión y relajación absoluta.</p>
+                                </div>
+                                <div class="p-3 bg-white rounded-xl border border-spaGold/10">
+                                    <h4 class="font-bold text-spaGold text-xs uppercase tracking-wider">Resultados</h4>
+                                    <p class="text-[11px] text-spaGreen-dark/85 mt-1">Atención meticulosa enfocada en alcanzar tu mejor versión estética.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mini map mock visual banner pointing to google maps -->
+                        <div class="mt-6 rounded-2xl overflow-hidden shadow border border-spaGold/30 relative h-48 sm:h-64">
+                            <!-- Premium styling background -->
+                            <div class="absolute inset-0 bg-cover bg-center filter grayscale contrast-125" style="background-image: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80');"></div>
+                            <div class="absolute inset-0 bg-spaGreen/80 backdrop-blur-[2px] flex flex-col justify-center items-center text-center p-6 text-spaCream">
+                                <i class="fa-solid fa-map-pin text-3xl text-spaGold animate-bounce mb-3"></i>
+                                <h4 class="font-serif text-lg font-bold">Av. Benito Juárez #296</h4>
+                                <p class="text-xs text-spaCream/80">Villa de Álvarez, Colima</p>
+                                <a href="https://maps.google.com/?q=Av.+Benito+Juarez+296,+Villa+de+Alvarez,+Colima" target="_blank" rel="noopener" class="mt-4 px-6 py-2.5 bg-spaGold hover:bg-spaGold-light text-spaGreen-dark font-bold text-xs uppercase tracking-wider rounded-full shadow transition-all duration-300 transform hover:scale-105">
+                                    <i class="fa-solid fa-diamond-turn-right mr-1"></i> Obtener Ruta de Navegación
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="bg-spaGreen-dark text-spaCream border-t border-spaGold/30 py-12 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            
+            <!-- Brand Column -->
+            <div class="md:col-span-2 space-y-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 rounded-full overflow-hidden border border-spaGold bg-white p-0.5">
+                        <img src="image_ca4978.jpg" alt="Glamour Logo circular" class="w-full h-full object-cover rounded-full">
+                    </div>
+                    <div>
+                        <span class="block font-serif text-xl font-bold tracking-wider text-spaGold">GLAMOUR</span>
+                        <span class="block text-xs uppercase tracking-widest text-spaCream/70">Laser & Spa</span>
+                    </div>
+                </div>
+                <p class="text-xs text-spaCream/70 max-w-sm">
+                    "El lugar donde tu bienestar es nuestra pasión". Brindamos los mejores tratamientos láser y corporales en Villa de Álvarez para consentirte como te mereces.
+                </p>
+                <div class="flex space-x-3 pt-2">
+                    <a href="https://www.facebook.com/Glamour%20Laser%20y%20Spa" target="_blank" rel="noopener" class="text-spaCream/80 hover:text-spaGold text-lg transition-all" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/glamour.laseryspa" target="_blank" rel="noopener" class="text-spaCream/80 hover:text-spaGold text-lg transition-all" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://wa.me/523121127320" class="text-spaCream/80 hover:text-spaGold text-lg transition-all" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="space-y-3">
+                <h4 class="font-serif text-sm font-bold text-spaGold uppercase tracking-widest">Navegación</h4>
+                <ul class="space-y-2 text-xs text-spaCream/70">
+                    <li><a href="#inicio" class="hover:text-spaGold transition-colors">Inicio</a></li>
+                    <li><a href="#servicios" class="hover:text-spaGold transition-colors">Servicios</a></li>
+                    <li><a href="#diagnostico" class="hover:text-spaGold transition-colors">Test de Bienestar</a></li>
+                    <li><a href="#contacto" class="hover:text-spaGold transition-colors">Contacto</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact/Location footer info -->
+            <div class="space-y-3">
+                <h4 class="font-serif text-sm font-bold text-spaGold uppercase tracking-widest">Atención Directa</h4>
+                <p class="text-xs text-spaCream/70">
+                    Av. Benito Juárez #296, <br>
+                    Villa de Álvarez, Colima.
+                </p>
+                <p class="text-xs text-spaCream/70 font-bold">
+                    WhatsApp: 312 112 7320
+                </p>
+                <p class="text-xs text-spaCream/70 font-semibold">
+                    Llamadas: 312 308 6959
+                </p>
+            </div>
+
+        </div>
+
+        <div class="mt-12 pt-8 border-t border-spaGold/10 text-center text-[10px] text-spaCream/50 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p>© 2026 Glamour Laser & Spa. Todos los derechos reservados.</p>
+            <p>Villa de Álvarez, Colima, México.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/523121127320?text=Hola%20Glamour%20Laser%20%26%20Spa,%20me%20gustaría%20agendar%20un%20servicio%20o%20conocer%20sus%20promociones." target="_blank" rel="noopener" class="fixed bottom-6 right-6 z-40 bg-green-500 hover:bg-green-600 text-white rounded-full p-4 shadow-2xl hover:scale-110 transition-transform duration-300 flex items-center justify-center border border-white/20" aria-label="Enviar WhatsApp">
+    <i class="fa-brands fa-whatsapp text-3xl"></i>
+    <span class="absolute right-14 bg-spaGreen text-white text-[10px] font-bold px-3 py-1 rounded-full shadow hidden sm:inline whitespace-nowrap border border-spaGold/30">¡Escríbenos hoy!</span>
+</a>
+
+<!-- Interactive Image/Flyer Lightbox Modal -->
+<div id="flyer-modal" class="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
+    <button onclick="closeFlyerModal()" class="absolute top-6 right-6 text-white text-3xl hover:text-spaGold transition-colors" aria-label="Cerrar folleto">
+        <i class="fa-solid fa-times"></i>
+    </button>
+    <div class="max-w-2xl max-h-[90vh] overflow-auto rounded-xl">
+        <img src="image_ca4c23.jpg" alt="Glamour Laser & Spa Folleto Completo" class="w-full h-auto object-contain rounded-xl shadow-2xl border-2 border-spaGold">
+    </div>
+</div>
+
+<!-- Custom Message Banner for UI Notifications (Instead of standard browser alert) -->
+<div id="toast-message" class="fixed top-24 left-1/2 transform -translate-x-1/2 z-50 bg-spaGreen border-2 border-spaGold text-spaCream px-6 py-4 rounded-2xl shadow-2xl flex items-center space-x-3 max-w-sm w-full hidden transition-transform duration-300">
+    <div class="w-10 h-10 rounded-full bg-spaGold/20 text-spaGold flex items-center justify-center text-lg flex-shrink-0">
+        <i id="toast-icon" class="fa-solid fa-circle-check"></i>
+    </div>
+    <div class="flex-grow">
+        <h5 class="font-bold text-xs uppercase tracking-wider text-spaGold" id="toast-title">Cita Pre-Enviada</h5>
+        <p class="text-xs text-spaCream/80 mt-0.5" id="toast-text">Sigue los pasos en WhatsApp para confirmar.</p>
+    </div>
+    <button onclick="hideToast()" class="text-spaCream/50 hover:text-spaCream text-sm"><i class="fa-solid fa-xmark"></i></button>
+</div>
+
+<script>
+    // Mobile Drawer Navigation Logic
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        if (isHidden) {
+            mobileMenu.classList.remove('hidden');
+            menuIcon.classList.remove('fa-bars');
+            menuIcon.classList.add('fa-xmark');
+        } else {
+            mobileMenu.classList.add('hidden');
+            menuIcon.classList.remove('fa-xmark');
+            menuIcon.classList.add('fa-bars');
+        }
+    });
+
+    // Close mobile menu when clicking any link
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            menuIcon.classList.remove('fa-xmark');
+            menuIcon.classList.add('fa-bars');
+        });
+    });
+
+    // Prefill Appointment Selection from Service Catalog cards
+    function prefillAppt(serviceName) {
+        const apptService = document.getElementById('appt-service');
+        const apptSection = document.getElementById('agendar');
+        
+        // Find option matches or set accordingly
+        if (serviceName.includes('Masaje')) apptService.value = 'Masajes Relajantes';
+        else if (serviceName.includes('Reductivos')) apptService.value = 'Tratamientos Reductivos';
+        else if (serviceName.includes('Depilación')) apptService.value = 'Depilación Láser';
+        else if (serviceName.includes('Facial')) apptService.value = 'Faciales con Láser';
+        else apptService.value = 'Paquetes Especiales';
+
+        // Smooth scroll to form
+        apptSection.scrollIntoView({ behavior: 'smooth' });
+        
+        // Brief visual border flash to focus user
+        setTimeout(() => {
+            apptService.classList.add('ring-2', 'ring-spaGold');
+            setTimeout(() => apptService.classList.remove('ring-2', 'ring-spaGold'), 1500);
+        }, 600);
+    }
+
+    // Appointment Form Submission Logic (Packages custom WhatsApp payload)
+    function handleApptSubmit(event) {
+        event.preventDefault();
+
+        const name = document.getElementById('appt-name').value;
+        const service = document.getElementById('appt-service').value;
+        const date = document.getElementById('appt-date').value;
+        const time = document.getElementById('appt-time').value;
+        const notes = document.getElementById('appt-notes').value;
+
+        // Formats date visually nicely (e.g., 2026-06-15 to 15/06/2026)
+        let formattedDate = date;
+        if(date) {
+            const dateParts = date.split('-');
+            if(dateParts.length === 3) {
+                formattedDate = `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`;
+            }
+        }
+
+        // WhatsApp Custom Message Construction
+        const waNumber = '523121127320';
+        let message = `¡Hola Glamour Laser & Spa! ✨ Me gustaría solicitar una cita:%0A%0A`;
+        message += `👤 *Cliente:* ${encodeURIComponent(name)}%0A`;
+        message += `💅 *Servicio:* ${encodeURIComponent(service)}%0A`;
+        message += `📅 *Fecha:* ${encodeURIComponent(formattedDate)}%0A`;
+        message += `⏰ *Hora:* ${encodeURIComponent(time)}%0A`;
+        if (notes) {
+            message += `📝 *Notas adicionales:* ${encodeURIComponent(notes)}%0A`;
+        }
+        message += `%0A¿Tienen disponibilidad en este horario para agendar? ¡Muchas gracias!`;
+
+        // Launch WhatsApp link
+        const waUrl = `https://wa.me/${waNumber}?text=${message}`;
+        
+        showToast(
+            '¡Excelente Elección!',
+            'Abriendo WhatsApp para procesar tu confirmación...',
+            'fa-circle-check'
+        );
+
+        setTimeout(() => {
+            window.open(waUrl, '_blank');
+        }, 1200);
+    }
+
+    // Interactive Recommendation Quiz Logic
+    let currentGoal = '';
+    function nextQuizStep(nextStep, chosenGoal) {
+        currentGoal = chosenGoal;
+        document.getElementById('quiz-step-1').classList.add('hidden');
+        document.getElementById('quiz-step-2').classList.remove('hidden');
+    }
+
+    function calculateQuizResult(duration) {
+        document.getElementById('quiz-step-2').classList.add('hidden');
+        const resultSection = document.getElementById('quiz-result');
+        const resultTitle = document.getElementById('result-title');
+        const resultText = document.getElementById('result-text');
+        const quizCta = document.getElementById('quiz-cta');
+
+        resultSection.classList.remove('hidden');
+
+        let recommendedService = '';
+        let details = '';
+
+        if (currentGoal === 'bienestar') {
+            if (duration === 'rapido') {
+                recommendedService = 'Masaje Relajante Express (30 min)';
+                details = 'Ideal para una pausa reconfortante en tu día a día ocupado. Elimina nudos y alivia tensión del cuello y espalda alta de inmediato.';
+            } else if (duration === 'medio') {
+                recommendedService = 'Masaje Sueco Terapéutico de 50 minutos';
+                details = 'Una terapia muscular completa que estimula la circulación, alivia contracturas físicas y te sumerge en un estado zen inigualable.';
+            } else {
+                recommendedService = 'Día de Spa de Lujo: Masaje 80 min + Hidratación Facial';
+                details = 'La desconexión definitiva para consentirte en nuestro ambiente más refinado. Incluye aromaterapia y exfoliación profunda para renovarte.';
+            }
+        } else if (currentGoal === 'depilacion') {
+            recommendedService = 'Valoración de Depilación Láser Personalizada';
+            details = 'Perfecto para comenzar. Nuestros profesionales analizarán tu tipo de piel para configurar las sesiones láser más eficaces y duraderas.';
+        } else if (currentGoal === 'reduccion') {
+            recommendedService = 'Paquete de Tratamientos Reductivos y Reafirmantes';
+            details = 'Sesiones con tecnología no invasiva destinadas a moldear y drenar lípidos, ideales para estilizar tu silueta de forma progresiva.';
+        } else if (currentGoal === 'facial') {
+            if (duration === 'rapido') {
+                recommendedService = 'Facial de Limpieza Profunda con Láser Activo';
+                details = 'Ayuda a unificar el tono cutáneo, removiendo impurezas y células muertas de forma inmediata y sin irritación.';
+            } else {
+                recommendedService = 'Tratamiento Completo de Rejuvenecimiento Facial Láser';
+                details = 'Sesión intensiva enfocada en reactivar la síntesis natural de colágeno, desvanecer líneas de expresión y devolverle firmeza a tu cutis.';
+            }
+        }
+
+        resultTitle.innerText = recommendedService;
+        resultText.innerText = details;
+
+        // Configure dynamic action to prefill booking
+        quizCta.onclick = function() {
+            prefillAppt(recommendedService);
+        };
+    }
+
+    function restartQuiz() {
+        document.getElementById('quiz-result').classList.add('hidden');
+        document.getElementById('quiz-step-2').classList.add('hidden');
+        document.getElementById('quiz-step-1').classList.remove('hidden');
+        currentGoal = '';
+    }
+
+    // Modal Control for Flyer Detail
+    function openFlyerModal() {
+        const modal = document.getElementById('flyer-modal');
+        modal.classList.remove('hidden');
+        setTimeout(() => modal.classList.remove('opacity-0'), 10);
+    }
+
+    function closeFlyerModal() {
+        const modal = document.getElementById('flyer-modal');
+        modal.classList.add('opacity-0');
+        setTimeout(() => modal.classList.add('hidden'), 300);
+    }
+
+    // Custom Toast notifications (Instead of alert())
+    function showToast(title, text, iconClass = 'fa-circle-check') {
+        const toast = document.getElementById('toast-message');
+        const tTitle = document.getElementById('toast-title');
+        const tText = document.getElementById('toast-text');
+        const tIcon = document.getElementById('toast-icon');
+
+        tTitle.innerText = title;
+        tText.innerText = text;
+        
+        // Reset classes for icon
+        tIcon.className = `fa-solid ${iconClass}`;
+
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        
+        // Auto hide after 5 seconds
+        setTimeout(() => {
+            hideToast();
+        }, 5000);
+    }
+
+    function hideToast() {
+        const toast = document.getElementById('toast-message');
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+    }
+
+    // Ensure appointment date input doesn't allow past dates
+    window.onload = function() {
+        const dateInput = document.getElementById('appt-date');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.min = today;
+        }
+    }
+</script>
+
+</body>
+</html>
